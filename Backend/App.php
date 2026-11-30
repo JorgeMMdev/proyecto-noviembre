@@ -21,6 +21,7 @@ class App
         // Variables globales para las plantillas de Twig
         $twig->addGlobal('usuario', $_SESSION['usuario'] ?? null);
         $twig->addGlobal('ruta', parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
+        $twig->addGlobal('app_name', 'Truekea');
 
         $router = new Router($twig);
         $router->dispatch();

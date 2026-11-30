@@ -90,7 +90,6 @@ class OfertasController
         $this->volver("Oferta de «{$servicio->getNombreServicio()}» guardada.");
     }
 
-    // ---------- Ayudantes ----------
 
     private function leerCampos(): array
     {

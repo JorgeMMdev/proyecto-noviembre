@@ -20,7 +20,7 @@ class MailService
             'password'   => '',
             'encryption' => '',
             'from_email' => 'no-reply@bancohoras.com',
-            'from_name'  => 'Banco de Horas',
+            'from_name'  => 'Truekea',
         ]);
     }
 

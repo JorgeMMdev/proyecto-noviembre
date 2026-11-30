@@ -47,7 +47,6 @@
     <table class="tabla">
         <thead>
             <tr>
-                {{ t.cabecera('#', 'numero', tabla, 'desc', 'derecha solo-ancho') }}
                 {{ t.cabecera('Servicio', 'servicio', tabla) }}
                 {{ t.cabecera('Fecha', 'fecha', tabla, 'desc', 'solo-ancho') }}
                 {{ t.cabecera('Puntos', 'puntos', tabla, 'desc', 'derecha solo-ancho') }}
@@ -59,7 +58,6 @@
         <tbody>
             {% for tr in trueques %}
                 <tr>
-                    <td class="derecha suave solo-ancho">{{ tr.id_solicitud }}</td>
                     <td>
                         <span class="negrita">{{ tr.nombre_servicio }}</span>
                         <span class="suave pequeno">{{ tr.cliente_nombre }} {{ tr.cliente_apellidos }} → {{ tr.profesional_nombre }} {{ tr.profesional_apellidos }}</span>
@@ -101,7 +99,7 @@
                     </td>
                 </tr>
             {% else %}
-                <tr><td colspan="7" class="centrado suave">No hay trueques{{ filtro ? ' con ese estado' }}.</td></tr>
+                <tr><td colspan="6" class="centrado suave">No hay trueques{{ filtro ? ' con ese estado' }}.</td></tr>
             {% endfor %}
         </tbody>
     </table>
