@@ -43,7 +43,6 @@ class SolicitudesController
             return;
         }
 
-        // 3. Validar fecha y horas
         $errores = [];
 
         // El input datetime-local envía "2026-11-25T10:30"
@@ -64,7 +63,7 @@ class SolicitudesController
             return;
         }
 
-        // 4. Calcular el precio
+        // Calcular el precio
         $horas = (float) $horas;
         $precio = (int) ceil($oferta->getPuntosHora() * $horas);
 
