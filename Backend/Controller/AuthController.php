@@ -18,17 +18,19 @@ final class AuthController
         $this->auth = new Autenticacion(new UsuarioDAOImplements());
     }
 
-    // ---------- Paso 1: correo y contraseña ----------
+    /* Porque tengo getLogin() y PostLogin() */ 
+    /* El post se encarga de validar la contraseña y despues envia el codido del 2FA*/
 
-    // GET /auth/login
+    // GET 
     public function getLogin(): void
-    {
+    {   
         $this->pintarLogin();
     }
 
-    // POST /auth/login
+    // POST 
     public function postLogin(): void
-    {
+    {   
+        // filter_input es lo "mismo" que $_POST['correo'] pero si falla con un null no sale el warning.(seguridad)
         $correo = trim((string) filter_input(INPUT_POST, 'correo'));
         $contrasena = (string) filter_input(INPUT_POST, 'contrasena');
 
@@ -46,13 +48,11 @@ final class AuthController
             return;
         }
 
-        // Redirección tras el POST: al recargar no se vuelve a enviar el formulario
         header('Location: /auth/codigo');
         exit;
     }
 
-    // ---------- Paso 2: código del correo ----------
-
+    // Codigo del 2FA
     // GET /auth/codigo
     public function getCodigo(): void
     {
@@ -83,17 +83,13 @@ final class AuthController
         $this->pintarCodigo($error);
     }
 
-    // ---------- Logout ----------
-
-    // POST /auth/logout
+    // Logout 
     public function postLogout(): void
     {
         $this->auth->logout();
         header('Location: /');
         exit;
     }
-
-    // ---------- Ayudantes ----------
 
     private function pintarLogin(string $correo = '', ?string $error = null): void
     {

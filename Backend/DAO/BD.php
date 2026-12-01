@@ -18,8 +18,8 @@ final class BD
             );
 
             self::$pdo = new PDO($dsn, (string) getenv('DB_USER'), (string) getenv('DB_PASS'), [
-                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, // Esto cambia como funciona PDO cuando una consulta falla
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, // Con fech assoc fecth devuelve las dilas como clave valor
                 PDO::ATTR_EMULATE_PREPARES => false,
             ]);
         }

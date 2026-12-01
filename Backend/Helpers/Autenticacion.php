@@ -34,7 +34,7 @@ class Autenticacion
         return $usuario;
     }
 
-    // ---------- Doble factor por correo ----------
+    //2FA
 
     /**
      * Genera un código de 6 cifras, lo guarda (como hash) en la sesión y lo envía por correo.

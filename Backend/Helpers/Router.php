@@ -65,9 +65,9 @@ class Router
         }
 
         if ($id !== null) {
-            $params = [$id];   // hay id → lista con un elemento
+            $params = [$id];   // hay id -> lista con un elemento
         } else {
-            $params = [];      // no hay id → lista vacía
+            $params = [];      // no hay id -> lista vacía
         }
         $controller->$metodo(...$params); // LA MAGIA
     }
@@ -91,7 +91,7 @@ class Router
         http_response_code($codigo);
 
         if ($esApi) {
-            echo json_encode(['error' => $mensaje], JSON_UNESCAPED_UNICODE);
+            echo json_encode(['error' => $mensaje], JSON_UNESCAPED_UNICODE); // ñ  se mantiene igual 
         } else {
             echo $this->twig->render('errores/404.html.twig', ['codigo' => $codigo, 'mensaje' => $mensaje]);
         }

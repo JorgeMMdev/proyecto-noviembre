@@ -2,20 +2,10 @@
 
 namespace App\Helpers;
 
-/**
- * Ordenar y buscar en las tablas del panel de admin.
- *
- * Todo va por la URL (GET), sin JS: /usuarios?q=lucia&orden=saldo&dir=desc
- * Así el enlace se puede guardar o recargar y se ve lo mismo.
- */
+
 class Tabla
 {
-    /**
-     * Lee ?orden y ?dir. Solo acepta columnas de la lista $columnas,
-     * así nadie puede meter cualquier cosa por la URL.
-     *
-     * @return array{orden: string, dir: string}
-     */
+  
     public static function leerOrden(array $columnas, string $porDefecto, string $dirPorDefecto = 'asc'): array
     {
         $orden = (string) filter_input(INPUT_GET, 'orden');
@@ -101,6 +91,7 @@ class Tabla
     }
 
     /** Al dar la vuelta a la lista, los vacíos quedarían primero: los devolvemos al final. */
+    // fn crea una funcion anonima sobre la marcha
     private static function nulosAlFinal(array $filas, callable $valor): array
     {
         $con = array_filter($filas, fn($f) => $valor($f) !== null);

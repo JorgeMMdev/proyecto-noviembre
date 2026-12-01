@@ -10,7 +10,7 @@ class MailService
 {
     public function __construct(private array $smtpConfig) {}
 
-    // Crea el servicio con la configuración de las variables de entorno de Docker
+    // Crear el servicio con mis variables 
     public static function desdeEntorno(): self
     {
         return new self([

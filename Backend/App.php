@@ -10,7 +10,6 @@ class App
 {
     public static function main(): void
     {
-        // La sesión se arranca aquí, antes de leer $_SESSION
         Sesion::iniciar();
 
         $twig = new Environment(
@@ -18,7 +17,7 @@ class App
             ['cache' => false, 'debug' => true]
         );
 
-        // Variables globales para las plantillas de Twig
+        // Variables globales de twig
         $twig->addGlobal('usuario', $_SESSION['usuario'] ?? null);
         $twig->addGlobal('ruta', parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
         $twig->addGlobal('app_name', 'Truekea');
